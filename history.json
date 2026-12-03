@@ -1,5 +1,5 @@
 {
-  "last_category_index": 1,
+  "last_category_index": 2,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -9,6 +9,11 @@
     {
       "topic": "The Power of Intentions in Islam",
       "category": "hadith",
+      "date": "2026-12-03"
+    },
+    {
+      "topic": "The Patience of Prophet Ayyub",
+      "category": "prophet_story",
       "date": "2026-12-03"
     }
   ]
