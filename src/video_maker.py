@@ -69,6 +69,7 @@ WrapStyle: 1
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Badge,DejaVu Sans,34,&H0051C4F5,&H0051C4F5,&H00000000,&H99000000,1,0,0,0,100,100,2,0,3,8,0,8,60,60,110,1
 Style: Card,DejaVu Sans,42,&H00FFFFFF,&H00FFFFFF,&H00000000,&HAA101824,1,0,0,0,100,100,0,0,3,16,0,8,90,90,260,1
+Style: Arabic,Amiri,64,&H0051C4F5,&H00FFFFFF,&H00000000,&H99000000,1,0,0,0,100,100,0,0,1,5,3,2,70,70,310,1
 Style: Caption,DejaVu Sans,64,&H00FFFFFF,&H0051C4F5,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,5,3,2,80,80,310,1
 
 [Events]
@@ -94,6 +95,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             card_text = f"“{_escape_ass(snippet)}”\\N— {_escape_ass(reference)}"
             events.append(
                 f"Dialogue: 2,{_format_ass_time(cursor + 0.15)},{_format_ass_time(scene_end - 0.15)},Card,,0,0,0,,{card_text}"
+            )
+
+        # Show Arabic recitation captions while Arabic voice is reciting
+        arabic_text = vo.get("arabic_text", "")
+        arabic_dur = vo.get("arabic_duration", 0.0)
+        if arabic_text and arabic_dur > 0:
+            events.append(
+                f"Dialogue: 3,{_format_ass_time(cursor)},{_format_ass_time(cursor + arabic_dur)},Arabic,,0,0,0,,{_escape_ass(arabic_text)}"
             )
 
         # Group words into 3-word chunks for punchy Reels/Shorts captions

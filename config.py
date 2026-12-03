@@ -32,6 +32,7 @@ PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()
 
 # Voiceover
 TTS_VOICE = os.getenv("TTS_VOICE", "en-US-AndrewMultilingualNeural").strip()
+TTS_ARABIC_VOICE = os.getenv("TTS_ARABIC_VOICE", "ar-SA-HamedNeural").strip()
 TTS_RATE = os.getenv("TTS_RATE", "+0%").strip()
 
 # YouTube

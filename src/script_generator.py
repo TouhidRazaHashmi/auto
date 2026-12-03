@@ -69,15 +69,19 @@ Previously covered topics (DO NOT repeat these): {recent_str}
 
 Requirements:
 1. Authenticity: Only use authentic Quranic verses (with Surah name and Ayah number) or authentic Hadiths (with collection name like Sahih al-Bukhari, Sahih Muslim, Sunan al-Tirmidhi).
-2. Structure & Pacing:
-   - Total narration across all scenes must be 85 to 120 words (about 38-50 seconds spoken).
+2. Arabic Recitation & Captions (IMPORTANT):
+   - Whenever the Reel quotes a Dua or a Quranic verse (and optionally key short Hadith phrases), you MUST include the exact, authentic Arabic text with full tashkeel/diacritics in `arabic_recitation` on that scene so it is recited in Arabic and shown as Arabic captions on screen!
+   - In that scene's `narration`, provide the clear English meaning/explanation (do NOT write English transliteration in `narration` when `arabic_recitation` is provided).
+   - For scenes that are purely storytelling or English commentary, set `arabic_recitation` to `""`.
+3. Structure & Pacing:
+   - Total spoken narration across all scenes (Arabic + English combined) should take about 40-52 seconds (keep English narration around 75-110 words).
    - Start Scene 1 with a strong, respectful 1-sentence hook that stops scrolling.
    - Include 5 or 6 scenes total.
    - End with a heartfelt takeaway or short reminder/dua.
-3. Visuals (CRITICAL):
+4. Visuals (CRITICAL):
    - Every scene needs a detailed `image_prompt` for an AI image generator in vertical 9:16 cinematic animated style (e.g., stylized painterly animation, Pixar/Ghibli-inspired lighting, golden hour desert, glowing brass lantern, ancient Islamic courtyard, starry night sky, serene mosque arches, dramatic clouds, calm ocean).
    - NEVER depict the face or figure of Allah, Prophet Muhammad (SAW), or any Prophet. Use symbolic, atmospheric, environmental, or silhouette-from-afar/light-based storytelling instead (e.g. glowing lantern, desert caravan at dusk, parting waves, open Quran under warm light).
-4. On-screen reference card:
+5. On-screen reference card:
    - Provide `reference` (e.g., "Surah Ash-Sharh 94:5-6" or "Sahih al-Bukhari 6412") and `verse_or_hadith_snippet` (short English quote, max 18 words) to display cleanly on screen during the key scene.
 
 Return ONLY valid JSON matching this exact schema:
@@ -92,7 +96,8 @@ Return ONLY valid JSON matching this exact schema:
   "scenes": [
     {{
       "scene_number": 1,
-      "narration": "Spoken English narration for this scene (14-24 words).",
+      "arabic_recitation": "Optional exact Arabic verse/dua with tashkeel (or empty string if English-only scene)",
+      "narration": "Spoken English narration for this scene (12-22 words).",
       "image_prompt": "Vertical 9:16 cinematic stylized 2D/3D animation art, ..., warm golden volumetric lighting, ultra detailed, no text, no watermark",
       "show_reference_card": false
     }}
