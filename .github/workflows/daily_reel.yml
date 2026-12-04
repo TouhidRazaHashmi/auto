@@ -2,8 +2,8 @@ name: Daily Islamic AI Reel
 
 on:
   schedule:
-    # Runs every day at 12:00 UTC (5:30 PM IST / 5:00 PM PKT / 7:00 AM EST)
-    - cron: "0 12 * * *"
+    # Runs every day at 12:23 UTC (5:53 PM IST / 5:23 PM PKT / 7:23 AM EST) - off-peak minute
+    - cron: "23 12 * * *"
   workflow_dispatch:
     inputs:
       category:

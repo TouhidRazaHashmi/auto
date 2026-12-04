@@ -1,8 +1,10 @@
 import asyncio
 import re
 import subprocess
+import time
 from pathlib import Path
 import edge_tts
+from gtts import gTTS
 import imageio_ffmpeg
 import config
 
@@ -19,7 +21,7 @@ def get_audio_duration(audio_path: Path) -> float:
     return int(hours) * 3600 + int(minutes) * 60 + float(seconds)
 
 
-async def _synthesize_clip(text: str, out_path: Path, voice: str, rate: str) -> list[dict]:
+async def _synthesize_edge(text: str, out_path: Path, voice: str, rate: str) -> list[dict]:
     communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, boundary="WordBoundary")
     word_timings = []
     with open(out_path, "wb") as f:
@@ -35,6 +37,49 @@ async def _synthesize_clip(text: str, out_path: Path, voice: str, rate: str) -> 
                     "end": start + dur,
                 })
     return word_timings
+
+
+def _synthesize_gtts(text: str, out_path: Path, lang: str = "en") -> None:
+    """Reliable HTTPS fallback TTS when Edge-TTS WebSocket is blocked on cloud IPs."""
+    raw_mp3 = out_path.with_name(out_path.stem + "_raw.mp3")
+    tts = gTTS(text=text, lang=lang, slow=False)
+    tts.save(str(raw_mp3))
+
+    # Slightly speed up English gTTS (1.10x) for natural Shorts pacing
+    tempo = "1.10" if lang == "en" else "1.0"
+    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    subprocess.run(
+        [
+            ffmpeg_exe, "-y",
+            "-i", str(raw_mp3),
+            "-filter:a", f"atempo={tempo}",
+            "-c:a", "libmp3lame",
+            "-b:a", "192k",
+            str(out_path),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    raw_mp3.unlink(missing_ok=True)
+
+
+def _synthesize_with_fallback(
+    text: str, out_path: Path, voices: list[str], rate: str, lang: str
+) -> list[dict]:
+    for voice in voices:
+        for attempt in range(2):
+            try:
+                timings = asyncio.run(_synthesize_edge(text, out_path, voice, rate))
+                if out_path.exists() and out_path.stat().st_size > 1000:
+                    return timings
+            except Exception as exc:
+                print(f"[voiceover] Edge-TTS ({voice}, try {attempt + 1}) failed: {str(exc)[:120]}")
+                time.sleep(1.5)
+
+    print(f"[voiceover] Falling back to gTTS (lang={lang})...")
+    _synthesize_gtts(text, out_path, lang=lang)
+    return []
 
 
 def _fallback_word_timings(text: str, duration: float) -> list[dict]:
@@ -72,6 +117,8 @@ def generate_scene_voiceovers(scenes: list[dict]) -> list[dict]:
     """Generate MP3 voiceover (Arabic recitation + English narration) and word timestamps."""
     results = []
     pause_sec = 0.35
+    en_voices = [config.TTS_VOICE, "en-US-GuyNeural", "en-GB-RyanNeural"]
+    ar_voices = [config.TTS_ARABIC_VOICE, "ar-EG-ShakirNeural"]
 
     for idx, scene in enumerate(scenes, start=1):
         arabic_text = (scene.get("arabic_recitation") or "").strip()
@@ -82,12 +129,9 @@ def generate_scene_voiceovers(scenes: list[dict]) -> list[dict]:
             ar_path = config.TEMP_DIR / f"scene_{idx}_ar.mp3"
             en_path = config.TEMP_DIR / f"scene_{idx}_en.mp3"
 
-            ar_timings = asyncio.run(
-                _synthesize_clip(arabic_text, ar_path, config.TTS_ARABIC_VOICE, "-5%")
-            )
-            en_timings = asyncio.run(
-                _synthesize_clip(narration, en_path, config.TTS_VOICE, config.TTS_RATE)
-            )
+            ar_timings = _synthesize_with_fallback(arabic_text, ar_path, ar_voices, "-5%", "ar")
+            en_timings = _synthesize_with_fallback(narration, en_path, en_voices, config.TTS_RATE, "en")
+
             ar_dur = get_audio_duration(ar_path)
             en_dur = get_audio_duration(en_path)
             if not en_timings:
@@ -112,9 +156,7 @@ def generate_scene_voiceovers(scenes: list[dict]) -> list[dict]:
                 "word_timings": shifted_en,
             })
         else:
-            word_timings = asyncio.run(
-                _synthesize_clip(narration, final_audio, config.TTS_VOICE, config.TTS_RATE)
-            )
+            word_timings = _synthesize_with_fallback(narration, final_audio, en_voices, config.TTS_RATE, "en")
             duration = get_audio_duration(final_audio)
             if not word_timings:
                 word_timings = _fallback_word_timings(narration, duration)
