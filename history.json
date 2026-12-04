@@ -1,5 +1,5 @@
 {
-  "last_category_index": 3,
+  "last_category_index": 4,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -19,6 +19,11 @@
     {
       "topic": "Bilal Ibn Rabah Unshakable Faith",
       "category": "sahaba_story",
+      "date": "2026-12-04"
+    },
+    {
+      "topic": "Ease Comes After Hardship Tafsir",
+      "category": "quran_tafsir",
       "date": "2026-12-04"
     }
   ]
