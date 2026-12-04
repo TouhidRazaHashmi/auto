@@ -1,5 +1,5 @@
 {
-  "last_category_index": 4,
+  "last_category_index": 5,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -24,6 +24,11 @@
     {
       "topic": "Ease Comes After Hardship Tafsir",
       "category": "quran_tafsir",
+      "date": "2026-12-04"
+    },
+    {
+      "topic": "Repentance and Forgiveness in Islam",
+      "category": "islamic_qa",
       "date": "2026-12-04"
     }
   ]
