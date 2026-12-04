@@ -122,6 +122,7 @@ def generate_scene_voiceovers(scenes: list[dict]) -> list[dict]:
 
     for idx, scene in enumerate(scenes, start=1):
         arabic_text = (scene.get("arabic_recitation") or "").strip()
+        arabic_translit = (scene.get("arabic_transliteration") or "").strip()
         narration = scene["narration"].strip()
         final_audio = config.TEMP_DIR / f"scene_{idx}.mp3"
 
@@ -151,6 +152,7 @@ def generate_scene_voiceovers(scenes: list[dict]) -> list[dict]:
                 "duration": max(total_audio_dur + 0.35, 3.0),
                 "audio_duration": total_audio_dur,
                 "arabic_text": arabic_text,
+                "arabic_transliteration": arabic_translit,
                 "arabic_duration": ar_dur + 0.20,
                 "arabic_word_timings": ar_timings,
                 "word_timings": shifted_en,
@@ -167,6 +169,7 @@ def generate_scene_voiceovers(scenes: list[dict]) -> list[dict]:
                 "duration": max(duration + 0.35, 2.5),
                 "audio_duration": duration,
                 "arabic_text": "",
+                "arabic_transliteration": "",
                 "arabic_duration": 0.0,
                 "arabic_word_timings": [],
                 "word_timings": word_timings,

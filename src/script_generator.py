@@ -70,9 +70,11 @@ Previously covered topics (DO NOT repeat these): {recent_str}
 Requirements:
 1. Authenticity: Only use authentic Quranic verses (with Surah name and Ayah number) or authentic Hadiths (with collection name like Sahih al-Bukhari, Sahih Muslim, Sunan al-Tirmidhi).
 2. Arabic Recitation & Captions (IMPORTANT):
-   - Whenever the Reel quotes a Dua or a Quranic verse (and optionally key short Hadith phrases), you MUST include the exact, authentic Arabic text with full tashkeel/diacritics in `arabic_recitation` on that scene so it is recited in Arabic and shown as Arabic captions on screen!
-   - In that scene's `narration`, provide the clear English meaning/explanation (do NOT write English transliteration in `narration` when `arabic_recitation` is provided).
-   - For scenes that are purely storytelling or English commentary, set `arabic_recitation` to `""`.
+   - Whenever the Reel quotes a Dua or a Quranic verse (and optionally key short Hadith phrases), you MUST include:
+     a) `arabic_recitation`: the exact, authentic Arabic text with full tashkeel/diacritics so it is recited in Arabic and shown as Arabic captions on screen.
+     b) `arabic_transliteration`: clear, easy-to-read Romanized pronunciation (e.g. "Rabbana la tuzigh qulubana...") so viewers who cannot read Arabic script can recite along!
+   - In that scene's `narration`, provide the clear English meaning/explanation (do NOT repeat the transliteration in `narration` when `arabic_recitation` is provided).
+   - For scenes that are purely storytelling or English commentary, set both `arabic_recitation` and `arabic_transliteration` to `""`.
 3. Structure & Pacing:
    - Total spoken narration across all scenes (Arabic + English combined) should take about 40-52 seconds (keep English narration around 75-110 words).
    - Start Scene 1 with a strong, respectful 1-sentence hook that stops scrolling.
@@ -97,6 +99,7 @@ Return ONLY valid JSON matching this exact schema:
     {{
       "scene_number": 1,
       "arabic_recitation": "Optional exact Arabic verse/dua with tashkeel (or empty string if English-only scene)",
+      "arabic_transliteration": "Optional Romanized pronunciation for non-Arabic readers (or empty string)",
       "narration": "Spoken English narration for this scene (12-22 words).",
       "image_prompt": "Vertical 9:16 cinematic stylized 2D/3D animation art, ..., warm golden volumetric lighting, ultra detailed, no text, no watermark",
       "show_reference_card": false

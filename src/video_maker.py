@@ -69,7 +69,8 @@ WrapStyle: 1
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Badge,DejaVu Sans,34,&H0051C4F5,&H0051C4F5,&H00000000,&H99000000,1,0,0,0,100,100,2,0,3,8,0,8,60,60,110,1
 Style: Card,DejaVu Sans,42,&H00FFFFFF,&H00FFFFFF,&H00000000,&HAA101824,1,0,0,0,100,100,0,0,3,16,0,8,90,90,260,1
-Style: Arabic,Amiri,64,&H0051C4F5,&H00FFFFFF,&H00000000,&H99000000,1,0,0,0,100,100,0,0,1,5,3,2,70,70,310,1
+Style: Arabic,Amiri,62,&H0051C4F5,&H00FFFFFF,&H00000000,&H99000000,1,0,0,0,100,100,0,0,1,5,3,2,70,70,380,1
+Style: Translit,DejaVu Sans,42,&H00E8F4FF,&H00FFFFFF,&H00000000,&H99000000,1,1,0,0,100,100,0,0,1,4,2,2,80,80,250,1
 Style: Caption,DejaVu Sans,64,&H00FFFFFF,&H0051C4F5,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,5,3,2,80,80,310,1
 
 [Events]
@@ -97,13 +98,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 f"Dialogue: 2,{_format_ass_time(cursor + 0.15)},{_format_ass_time(scene_end - 0.15)},Card,,0,0,0,,{card_text}"
             )
 
-        # Show Arabic recitation captions while Arabic voice is reciting
+        # Show Arabic recitation + Roman transliteration captions while Arabic voice is reciting
         arabic_text = vo.get("arabic_text", "")
+        arabic_translit = vo.get("arabic_transliteration", "")
         arabic_dur = vo.get("arabic_duration", 0.0)
         if arabic_text and arabic_dur > 0:
             events.append(
                 f"Dialogue: 3,{_format_ass_time(cursor)},{_format_ass_time(cursor + arabic_dur)},Arabic,,0,0,0,,{_escape_ass(arabic_text)}"
             )
+            if arabic_translit:
+                events.append(
+                    f"Dialogue: 3,{_format_ass_time(cursor)},{_format_ass_time(cursor + arabic_dur)},Translit,,0,0,0,,{_escape_ass(arabic_translit)}"
+                )
 
         # Group words into 3-word chunks for punchy Reels/Shorts captions
         timings = vo["word_timings"]
