@@ -167,8 +167,40 @@ def _upload_via_github_release(video_path: Path, caption: str) -> str:
         _cleanup_github_release(cleanup_info)
 
 
+def _upload_via_litterbox(video_path: Path, caption: str) -> str:
+    print("[instagram] Fallback: uploading to litterbox.catbox.moe (1h temp host)...")
+    with open(video_path, "rb") as f:
+        resp = requests.post(
+            "https://litterbox.catbox.moe/resources/internals/api.php",
+            headers={"User-Agent": "curl/8.0"},
+            data={"reqtype": "fileupload", "time": "1h"},
+            files={"fileToUpload": (video_path.name, f, "video/mp4")},
+            timeout=120,
+        )
+    resp.raise_for_status()
+    video_url = resp.text.strip()
+    if not video_url.startswith("http"):
+        raise RuntimeError(f"Unexpected litterbox response: {video_url}")
+
+    print(f"[instagram] Creating Reel container via litterbox URL...")
+    create_resp = requests.post(
+        f"{GRAPH_BASE}/{config.IG_USER_ID}/media",
+        data={
+            "media_type": "REELS",
+            "video_url": video_url,
+            "caption": caption[:2200],
+            "share_to_feed": "true",
+            "access_token": config.IG_ACCESS_TOKEN,
+        },
+        timeout=60,
+    ).json()
+    if "id" not in create_resp:
+        raise RuntimeError(f"Instagram litterbox container failed: {create_resp}")
+    return _poll_and_publish(create_resp["id"])
+
+
 def upload_to_instagram(video_path: Path, script_data: dict) -> str | None:
-    """Publish the generated Reel to Instagram (resumable upload + GitHub Release fallback)."""
+    """Publish the generated Reel to Instagram (resumable -> litterbox -> GitHub Release)."""
     if not (config.IG_USER_ID and config.IG_ACCESS_TOKEN):
         print("[instagram] Skipping Instagram upload: credentials not configured.")
         return None
@@ -182,6 +214,10 @@ def upload_to_instagram(video_path: Path, script_data: dict) -> str | None:
 
     try:
         return _upload_via_resumable(video_path, caption)
-    except Exception as exc:
-        print(f"[instagram] Resumable upload failed ({exc}), trying GitHub Release fallback...")
-        return _upload_via_github_release(video_path, caption)
+    except Exception as exc1:
+        print(f"[instagram] Resumable upload failed ({exc1}), trying litterbox...")
+        try:
+            return _upload_via_litterbox(video_path, caption)
+        except Exception as exc2:
+            print(f"[instagram] Litterbox failed ({exc2}), trying GitHub Release fallback...")
+            return _upload_via_github_release(video_path, caption)
