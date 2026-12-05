@@ -1,5 +1,5 @@
 {
-  "last_category_index": 0,
+  "last_category_index": 1,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -35,6 +35,11 @@
       "topic": "Dua for Anxiety and Sorrow",
       "category": "dua",
       "date": "2026-12-04"
+    },
+    {
+      "topic": "Smiling is Charity Hadith",
+      "category": "hadith",
+      "date": "2026-12-05"
     }
   ]
 }
