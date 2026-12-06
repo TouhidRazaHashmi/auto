@@ -1,5 +1,5 @@
 {
-  "last_category_index": 5,
+  "last_category_index": 0,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -59,6 +59,11 @@
     {
       "topic": "Can Duas Change Your Qadr",
       "category": "islamic_qa",
+      "date": "2026-12-06"
+    },
+    {
+      "topic": "Dua for Wisdom and Guidance",
+      "category": "dua",
       "date": "2026-12-06"
     }
   ]
