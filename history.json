@@ -1,5 +1,5 @@
 {
-  "last_category_index": 1,
+  "last_category_index": 2,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -99,6 +99,11 @@
     {
       "topic": "The Wealth of the Heart Hadith",
       "category": "hadith",
+      "date": "2026-12-10"
+    },
+    {
+      "topic": "The Calm of Prophet Musa",
+      "category": "prophet_story",
       "date": "2026-12-10"
     }
   ]
