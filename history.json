@@ -1,5 +1,5 @@
 {
-  "last_category_index": 5,
+  "last_category_index": 0,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -90,6 +90,11 @@
       "topic": "The Reality of Tests in Islam",
       "category": "islamic_qa",
       "date": "2026-12-09"
+    },
+    {
+      "topic": "Dua for Steadfastness in Faith",
+      "category": "dua",
+      "date": "2026-12-10"
     }
   ]
 }
