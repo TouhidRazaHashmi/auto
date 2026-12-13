@@ -1,5 +1,5 @@
 {
-  "last_category_index": 3,
+  "last_category_index": 4,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -139,6 +139,11 @@
     {
       "topic": "The Loyalty of Abu Bakr",
       "category": "sahaba_story",
+      "date": "2026-12-13"
+    },
+    {
+      "topic": "Tafsir of Surah Al-Duha Verse 3",
+      "category": "quran_tafsir",
       "date": "2026-12-13"
     }
   ]
