@@ -1,5 +1,5 @@
 {
-  "last_category_index": 1,
+  "last_category_index": 2,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -159,6 +159,11 @@
     {
       "topic": "The Wealth of Contentment Hadith",
       "category": "hadith",
+      "date": "2026-12-14"
+    },
+    {
+      "topic": "The Wisdom of Prophet Sulayman",
+      "category": "prophet_story",
       "date": "2026-12-14"
     }
   ]
