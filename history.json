@@ -1,5 +1,5 @@
 {
-  "last_category_index": 3,
+  "last_category_index": 4,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -169,6 +169,11 @@
     {
       "topic": "The Bold Diplomacy of Rabi ibn Amir",
       "category": "sahaba_story",
+      "date": "2026-12-15"
+    },
+    {
+      "topic": "Tafsir Surah Qaf Verse 16",
+      "category": "quran_tafsir",
       "date": "2026-12-15"
     }
   ]
