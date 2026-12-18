@@ -73,8 +73,10 @@ Requirements:
    - Whenever the Reel quotes a Dua or a Quranic verse (and optionally key short Hadith phrases), you MUST include:
      a) `arabic_recitation`: the exact, authentic Arabic text with full tashkeel/diacritics so it is recited in Arabic and shown as Arabic captions on screen.
      b) `arabic_transliteration`: clear, easy-to-read Romanized pronunciation (e.g. "Rabbana la tuzigh qulubana...") so viewers who cannot read Arabic script can recite along!
+     c) `quran_ref`: if `arabic_recitation` is a Quranic verse (or up to 3 consecutive verses), provide the exact `"SurahNumber:AyahNumber"` or `"SurahNumber:StartAyah-EndAyah"` (e.g. `"3:8"` or `"94:5-6"`) and ensure `arabic_recitation` contains the COMPLETE ayah(s) so authentic Qari audio matches the text. For non-Quranic Arabic (such as a Dua from Hadith/Hisn al-Muslim) or English-only scenes, set `quran_ref` to `""`.
    - In that scene's `narration`, provide the clear English meaning/explanation (do NOT repeat the transliteration in `narration` when `arabic_recitation` is provided).
-   - For scenes that are purely storytelling or English commentary, set both `arabic_recitation` and `arabic_transliteration` to `""`.
+   - For scenes that are purely storytelling or English commentary, set `arabic_recitation`, `arabic_transliteration`, and `quran_ref` to `""`.
+   - In `narration`, NEVER use abbreviations like `SAW`, `PBUH`, `AS`, `RA`, or `SWT` — always write out the full respectful phrase (e.g., `"peace be upon him"`, `"may Allah be pleased with him"`) so the English narrator reads it smoothly.
 3. Structure & Pacing:
    - Total spoken narration across all scenes (Arabic + English combined) should take about 40-52 seconds (keep English narration around 75-110 words).
    - Start Scene 1 with a strong, respectful 1-sentence hook that stops scrolling.
@@ -100,6 +102,7 @@ Return ONLY valid JSON matching this exact schema:
       "scene_number": 1,
       "arabic_recitation": "Optional exact Arabic verse/dua with tashkeel (or empty string if English-only scene)",
       "arabic_transliteration": "Optional Romanized pronunciation for non-Arabic readers (or empty string)",
+      "quran_ref": "Optional Surah:Ayah like 3:8 or 94:5-6 (or empty string if not a Quran verse)",
       "narration": "Spoken English narration for this scene (12-22 words).",
       "image_prompt": "Vertical 9:16 cinematic stylized 2D/3D animation art, ..., warm golden volumetric lighting, ultra detailed, no text, no watermark",
       "show_reference_card": false

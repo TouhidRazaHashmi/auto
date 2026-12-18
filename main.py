@@ -40,7 +40,11 @@ def main() -> None:
     meta_path.write_text(json.dumps(script_data, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print("[2/5] Generating neural voiceover & word timestamps (Edge-TTS)...")
-    voiceovers = generate_scene_voiceovers(script_data["scenes"])
+    voiceovers = generate_scene_voiceovers(
+        script_data["scenes"],
+        reference=script_data.get("reference", ""),
+        category=script_data.get("category", ""),
+    )
 
     print("[3/5] Generating cinematic scene visuals...")
     image_paths = generate_scene_images(script_data["scenes"])
