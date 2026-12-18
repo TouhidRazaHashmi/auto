@@ -269,11 +269,11 @@ def generate_scene_voiceovers(
         ) and re.search(r"\b(surah|qur'?an)\b", reference, re.I):
             quran_parsed = _parse_quran_ref(reference)
 
-        if arabic_text and use_qari and quran_parsed:
+        if arabic_text:
             ar_path = config.TEMP_DIR / f"scene_{idx}_ar.mp3"
             en_path = config.TEMP_DIR / f"scene_{idx}_en.mp3"
 
-            if _fetch_qari_audio(*quran_parsed, ar_path):
+            if use_qari and quran_parsed and _fetch_qari_audio(*quran_parsed, ar_path):
                 ar_timings = []
             else:
                 ar_timings = _synthesize_with_fallback(arabic_text, ar_path, ar_voices, "-5%", "ar")
@@ -321,16 +321,15 @@ def generate_scene_voiceovers(
             )
             duration = get_audio_duration(final_audio)
             word_timings = _align_word_timings(display_narration, raw_timings, duration)
-            scene_dur = max(duration + 0.35, 4.5 if arabic_text else 2.5)
 
             results.append({
                 "scene_number": idx,
                 "audio_path": final_audio,
-                "duration": scene_dur,
+                "duration": max(duration + 0.35, 2.5),
                 "audio_duration": duration,
-                "arabic_text": arabic_text,
-                "arabic_transliteration": arabic_translit,
-                "arabic_duration": scene_dur - 0.15 if arabic_text else 0.0,
+                "arabic_text": "",
+                "arabic_transliteration": "",
+                "arabic_duration": 0.0,
                 "arabic_word_timings": [],
                 "word_timings": word_timings,
             })

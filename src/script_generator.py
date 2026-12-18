@@ -69,10 +69,10 @@ Previously covered topics (DO NOT repeat these): {recent_str}
 
 Requirements:
 1. Authenticity: Only use authentic Quranic verses (with Surah name and Ayah number) or authentic Hadiths (with collection name like Sahih al-Bukhari, Sahih Muslim, Sunan al-Tirmidhi).
-2. Arabic Verse Display & Captions (IMPORTANT):
+2. Arabic Recitation & Captions (IMPORTANT):
    - Whenever the Reel quotes a Dua or a Quranic verse (and optionally key short Hadith phrases), you MUST include:
-     a) `arabic_recitation`: the exact, authentic Arabic text with full tashkeel/diacritics so it is displayed cleanly on screen (Arabic text is shown visually on screen, NOT spoken by AI TTS).
-     b) `arabic_transliteration`: clear, easy-to-read Romanized pronunciation (e.g. "Rabbana la tuzigh qulubana...") so viewers who cannot read Arabic script can read along!
+     a) `arabic_recitation`: the exact, authentic Arabic text with full tashkeel/diacritics so it is recited in Arabic and shown as Arabic captions on screen.
+     b) `arabic_transliteration`: clear, easy-to-read Romanized pronunciation (e.g. "Rabbana la tuzigh qulubana...") so viewers who cannot read Arabic script can recite along!
      c) `quran_ref`: if `arabic_recitation` is a Quranic verse (or up to 3 consecutive verses), provide `"SurahNumber:AyahNumber"` or `"SurahNumber:StartAyah-EndAyah"` (e.g. `"3:8"` or `"94:5-6"`); otherwise `""`.
    - In that scene's `narration`, provide the clear English meaning/explanation (do NOT repeat the transliteration in `narration` when `arabic_recitation` is provided).
    - For scenes that are purely storytelling or English commentary, set `arabic_recitation`, `arabic_transliteration`, and `quran_ref` to `""`.
@@ -84,7 +84,7 @@ Requirements:
      - Multiple companions: `"may Allah be pleased with them"`
    - Also include a top-level `"tts_phonetics"` dictionary mapping any uncommon Arabic word, Surah title, scholar name, or Islamic term used in `narration` to a single smooth phonetic spelling (e.g., `"Mujaahid": "Mujaahid"`, `"Al-Khattab": "Al-Khattaab"`) so the English narrator pronounces it clearly.
 3. Structure & Pacing:
-   - Total spoken English narration across all scenes should take about 38-50 seconds (keep English narration around 85-120 words across 5-6 scenes).
+   - Total spoken narration across all scenes (Arabic + English combined) should take about 40-52 seconds (keep English narration around 75-110 words across 5-6 scenes).
    - Start Scene 1 with a strong, respectful 1-sentence hook that stops scrolling.
    - Include 5 or 6 scenes total.
    - End with a heartfelt takeaway or short reminder/dua.

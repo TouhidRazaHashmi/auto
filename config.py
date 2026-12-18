@@ -30,7 +30,7 @@ HF_API_TOKEN = os.getenv("HF_API_TOKEN", "").strip()
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "").strip()
 PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()
 
-# Voiceover (English-only audio by default: 100% Content-ID safe & no AI Tajweed errors)
+# Voiceover (AI TTS by default for 100% Content-ID safety; set QARI_RECITER to opt into external Qari MP3s)
 TTS_VOICE = os.getenv("TTS_VOICE", "en-US-AndrewMultilingualNeural").strip()
 TTS_ARABIC_VOICE = os.getenv("TTS_ARABIC_VOICE", "ar-SA-HamedNeural").strip()
 TTS_RATE = os.getenv("TTS_RATE", "+0%").strip()
