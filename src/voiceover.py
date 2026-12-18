@@ -10,10 +10,11 @@ import requests
 import config
 
 _ABBREVIATION_PATTERNS = [
-    (re.compile(r"\(\s*(?:SAW|S\.A\.W\.?|PBUH|P\.B\.U\.H\.?)\s*\)|\b(?:SAW|PBUH)\b", re.I), "peace be upon him"),
+    (re.compile(r"ﷺ"), "Sallallahu ta'ala alayhi wa sallam"),
+    (re.compile(r"\(\s*(?:SAW|S\.A\.W\.?|PBUH|P\.B\.U\.H\.?)\s*\)|\b(?:SAW|PBUH)\b", re.I), "Sallallahu ta'ala alayhi wa sallam"),
     (re.compile(r"\(\s*(?:SWT|S\.W\.T\.?)\s*\)|\bSWT\b", re.I), "Subhanahu wa Ta'ala"),
-    (re.compile(r"\(\s*(?:RA|R\.A\.?)\s*\)", re.I), "may Allah be pleased with them"),
-    (re.compile(r"\(\s*(?:AS|A\.S\.?)\s*\)", re.I), "peace be upon them"),
+    (re.compile(r"\(\s*(?:RA|R\.A\.?)\s*\)", re.I), "Radiyallahu ta'ala anhum"),
+    (re.compile(r"\(\s*(?:AS|A\.S\.?)\s*\)", re.I), "Alayhis salam"),
 ]
 
 # 1-word-to-1-word phonetic replacements applied only to TTS audio input so
@@ -136,6 +137,40 @@ _TTS_PHONETIC_MAP = {
     "astaghfirullah": "Astaghfiroo-llaah",
     "subhanahu": "Soobhaanahoo",
     "ta'ala": "Ta-aalaa",
+    "taala": "Ta-aalaa",
+    "tala": "Ta-aalaa",
+    "sallallahu": "Sal-lal-laahoo",
+    "salallahu": "Sal-lal-laahoo",
+    "sallallaahu": "Sal-lal-laahoo",
+    "sallah": "Sal-laa",
+    "alayhi": "a-lai-hee",
+    "alaihi": "a-lai-hee",
+    "alayhis": "a-lai-his",
+    "alaihis": "a-lai-his",
+    "alayha": "a-lai-haa",
+    "alaiha": "a-lai-haa",
+    "alayhim": "a-lai-him",
+    "alaihim": "a-lai-him",
+    "wasallam": "wa-sal-lam",
+    "wasalam": "wa-sal-lam",
+    "sallam": "sal-lam",
+    "salam": "sa-laam",
+    "salaam": "sa-laam",
+    "as-salam": "as-sa-laam",
+    "radiyallahu": "Ra-dee-yal-laahoo",
+    "radhiyallahu": "Ra-dee-yal-laahoo",
+    "raziallahu": "Ra-zee-yal-laahoo",
+    "razi": "Ra-zee",
+    "allahu": "Al-laahoo",
+    "allahu-tala": "Al-laahoo-Ta-aalaa",
+    "allahu-ta'ala": "Al-laahoo-Ta-aalaa",
+    "anhu": "an-hoo",
+    "anha": "an-haa",
+    "anhuma": "an-hoo-maa",
+    "anhum": "an-hoom",
+    "anhunna": "an-hoon-naa",
+    "azza": "Az-za",
+    "jall": "Jal",
 }
 
 

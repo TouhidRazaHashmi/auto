@@ -76,7 +76,13 @@ Requirements:
      c) `quran_ref`: if `arabic_recitation` is a Quranic verse (or up to 3 consecutive verses), provide the exact `"SurahNumber:AyahNumber"` or `"SurahNumber:StartAyah-EndAyah"` (e.g. `"3:8"` or `"94:5-6"`) and ensure `arabic_recitation` contains the COMPLETE ayah(s) so authentic Qari audio matches the text. For non-Quranic Arabic (such as a Dua from Hadith/Hisn al-Muslim) or English-only scenes, set `quran_ref` to `""`.
    - In that scene's `narration`, provide the clear English meaning/explanation (do NOT repeat the transliteration in `narration` when `arabic_recitation` is provided).
    - For scenes that are purely storytelling or English commentary, set `arabic_recitation`, `arabic_transliteration`, and `quran_ref` to `""`.
-   - In `narration`, NEVER use abbreviations like `SAW`, `PBUH`, `AS`, `RA`, or `SWT` — always write out the full respectful phrase (e.g., `"peace be upon him"`, `"may Allah be pleased with him"`) so the English narrator reads it smoothly.
+   - In `narration`, NEVER use abbreviations like `SAW`, `PBUH`, `AS`, `RA`, `SWT`, or the `ﷺ` symbol — always write out the full, gender/number-accurate honorific:
+     - Prophet Muhammad: `"Sallallahu ta'ala alayhi wa sallam"`
+     - Other Prophets (Musa, Ibrahim, Yusuf, Isa, etc.): `"Alayhis salam"`
+     - Single male companion (Abu Bakr, Umar, Uthman, Ali, Bilal, etc.): `"Radiyallahu ta'ala anhu"`
+     - Single female companion (Khadijah, Aisha, Fatimah, etc.): `"Radiyallahu ta'ala anha"`
+     - Two companions (e.g., Abdullah ibn Abbas, Abdullah ibn Umar, Hasan and Husayn): `"Radiyallahu ta'ala anhuma"`
+     - Multiple companions: `"Radiyallahu ta'ala anhum"`
 3. Structure & Pacing:
    - Total spoken narration across all scenes (Arabic + English combined) should take about 40-52 seconds (keep English narration around 75-110 words).
    - Start Scene 1 with a strong, respectful 1-sentence hook that stops scrolling.
