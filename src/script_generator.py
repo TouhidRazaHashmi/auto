@@ -94,6 +94,8 @@ Requirements:
 5. On-screen reference card:
    - Provide `reference` (e.g., "Surah Ash-Sharh 94:5-6" or "Sahih al-Bukhari 6412") and `verse_or_hadith_snippet` (short English quote, max 18 words) to display cleanly on screen during the key scene.
 
+   - Also include a top-level `"tts_phonetics"` dictionary mapping any uncommon Arabic word, Surah title, scholar name, or Islamic term used in `narration` (that is not everyday English) to a single hyphenated syllable-by-syllable phonetic spelling (e.g., `"Al-Mutaffifin": "Al-Moo-taf-fi-feen"`, `"Hudhayfah": "Hoo-thai-fa"`, `"Khushu": "Khoo-shoo"`) so the English TTS narrator pronounces every Arabic word clearly.
+
 Return ONLY valid JSON matching this exact schema:
 {{
   "topic": "Short unique topic identifier (3-6 words)",
@@ -103,6 +105,7 @@ Return ONLY valid JSON matching this exact schema:
   "hashtags": ["#Islam", "#IslamicReminder", "#Quran", "#Hadith", "#Shorts", "#Reels"],
   "reference": "Surah Name X:Y or Hadith Collection",
   "verse_or_hadith_snippet": "Short key quote (max 18 words)",
+  "tts_phonetics": {{"OptionalRareArabicWord": "Pho-ne-tic-Spel-ling"}},
   "scenes": [
     {{
       "scene_number": 1,

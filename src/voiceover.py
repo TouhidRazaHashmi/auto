@@ -8,170 +8,7 @@ from gtts import gTTS
 import imageio_ffmpeg
 import requests
 import config
-
-_ABBREVIATION_PATTERNS = [
-    (re.compile(r"ﷺ"), "Sallallahu ta'ala alayhi wa sallam"),
-    (re.compile(r"\(\s*(?:SAW|S\.A\.W\.?|PBUH|P\.B\.U\.H\.?)\s*\)|\b(?:SAW|PBUH)\b", re.I), "Sallallahu ta'ala alayhi wa sallam"),
-    (re.compile(r"\(\s*(?:SWT|S\.W\.T\.?)\s*\)|\bSWT\b", re.I), "Subhanahu wa Ta'ala"),
-    (re.compile(r"\(\s*(?:RA|R\.A\.?)\s*\)", re.I), "Radiyallahu ta'ala anhum"),
-    (re.compile(r"\(\s*(?:AS|A\.S\.?)\s*\)", re.I), "Alayhis salam"),
-]
-
-# 1-word-to-1-word phonetic replacements applied only to TTS audio input so
-# on-screen captions keep standard spelling and word timings stay aligned.
-_TTS_PHONETIC_MAP = {
-    "ibrahim": "Eebraaheem",
-    "musa": "Moosaa",
-    "isa": "Eesaa",
-    "yusuf": "Yoosuf",
-    "yunus": "Yoonus",
-    "nuh": "Nooh",
-    "dawud": "Daawood",
-    "sulayman": "Sulaimaan",
-    "ayyub": "Ayyoob",
-    "yaqub": "Yaqoob",
-    "ya'qub": "Yaqoob",
-    "ismail": "Ismaa-eel",
-    "isma'il": "Ismaa-eel",
-    "ishaq": "Is-haaq",
-    "zakariya": "Zakariyya",
-    "yahya": "Yahyaa",
-    "adam": "Aadam",
-    "hud": "Hood",
-    "salih": "Saalih",
-    "shuayb": "Shu-aib",
-    "shu'ayb": "Shu-aib",
-    "lut": "Loot",
-    "idris": "Idrees",
-    "luqman": "Luqmaan",
-    "dhul-qarnayn": "Thool-Qarnain",
-    "abu": "Aboo",
-    "ali": "Alee",
-    "umar": "Oomar",
-    "uthman": "Oothmaan",
-    "aisha": "Aa-eesha",
-    "aishah": "Aa-eesha",
-    "a'isha": "Aa-eesha",
-    "khadijah": "Khadeeja",
-    "khadija": "Khadeeja",
-    "bilal": "Bilaal",
-    "khalid": "Khaalid",
-    "salman": "Salmaan",
-    "fatimah": "Faatima",
-    "fatima": "Faatima",
-    "hasan": "Hassan",
-    "husayn": "Hussain",
-    "hussein": "Hussain",
-    "zayd": "Zaid",
-    "muadh": "Moo-aath",
-    "mu'adh": "Moo-aath",
-    "hurayrah": "Hooraira",
-    "abbas": "Abbaas",
-    "masud": "Mas-ood",
-    "mas'ud": "Mas-ood",
-    "asiyah": "Aasiya",
-    "hajar": "Haajar",
-    "sumayyah": "Soomayya",
-    "safiyyah": "Safiyya",
-    "jibril": "Jibreel",
-    "mikail": "Meekaa-eel",
-    "mika'il": "Meekaa-eel",
-    "al-khattab": "Al-Khattaab",
-    "al-walid": "Al-Waleed",
-    "al-farisi": "Al-Faarisee",
-    "al-bukhari": "Al-Bookhaaree",
-    "bukhari": "Bookhaaree",
-    "tirmidhi": "Tirmithee",
-    "al-tirmidhi": "At-Tirmithee",
-    "nawawi": "Nawawee",
-    "an-nawawi": "An-Nawawee",
-    "qurtubi": "Qurtoobee",
-    "al-qurtubi": "Al-Qurtoobee",
-    "kathir": "Katheer",
-    "taymiyyah": "Taymiyya",
-    "albani": "Albaanee",
-    "al-albani": "Al-Albaanee",
-    "sahaba": "Sahaaba",
-    "sahabiyyah": "Sahaabiyya",
-    "dua": "doo-aa",
-    "duas": "doo-aas",
-    "salah": "salaah",
-    "salat": "salaat",
-    "zakah": "zakaah",
-    "zakat": "zakaat",
-    "sadaqah": "sadaqa",
-    "rizq": "rizk",
-    "qadr": "qadar",
-    "taqwa": "taqwaa",
-    "tawakkul": "tawak-kul",
-    "shukr": "shookr",
-    "dhikr": "zikr",
-    "istighfar": "istighfaar",
-    "jannah": "Janna",
-    "dunya": "doonya",
-    "akhirah": "aakhira",
-    "barakah": "baraka",
-    "sunnah": "soonnah",
-    "hadith": "hadeeth",
-    "hadiths": "hadeeths",
-    "surah": "Soora",
-    "ayah": "aaya",
-    "ayat": "aayaat",
-    "tafsir": "tafseer",
-    "ummah": "oomma",
-    "iman": "eemaan",
-    "ihsan": "ihsaan",
-    "quran": "Qur-aan",
-    "qur'an": "Qur-aan",
-    "makkah": "Makka",
-    "madinah": "Madeena",
-    "qiyamah": "Qiyaama",
-    "shaytan": "Shaytaan",
-    "qari": "qaaree",
-    "ameen": "aa-meen",
-    "subhanallah": "Soobhaan-Allaah",
-    "alhamdulillah": "Alhamdoo-lillaah",
-    "bismillah": "Bismillaah",
-    "inshaallah": "Inshaa-Allaah",
-    "mashaallah": "Maashaa-Allaah",
-    "astaghfirullah": "Astaghfiroo-llaah",
-    "subhanahu": "Soobhaanahoo",
-    "ta'ala": "Ta-aalaa",
-    "taala": "Ta-aalaa",
-    "tala": "Ta-aalaa",
-    "sallallahu": "Sal-lal-laahoo",
-    "salallahu": "Sal-lal-laahoo",
-    "sallallaahu": "Sal-lal-laahoo",
-    "sallah": "Sal-laa",
-    "alayhi": "a-lai-hee",
-    "alaihi": "a-lai-hee",
-    "alayhis": "a-lai-his",
-    "alaihis": "a-lai-his",
-    "alayha": "a-lai-haa",
-    "alaiha": "a-lai-haa",
-    "alayhim": "a-lai-him",
-    "alaihim": "a-lai-him",
-    "wasallam": "wa-sal-lam",
-    "wasalam": "wa-sal-lam",
-    "sallam": "sal-lam",
-    "salam": "sa-laam",
-    "salaam": "sa-laam",
-    "as-salam": "as-sa-laam",
-    "radiyallahu": "Ra-dee-yal-laahoo",
-    "radhiyallahu": "Ra-dee-yal-laahoo",
-    "raziallahu": "Ra-zee-yal-laahoo",
-    "razi": "Ra-zee",
-    "allahu": "Al-laahoo",
-    "allahu-tala": "Al-laahoo-Ta-aalaa",
-    "allahu-ta'ala": "Al-laahoo-Ta-aalaa",
-    "anhu": "an-hoo",
-    "anha": "an-haa",
-    "anhuma": "an-hoo-maa",
-    "anhum": "an-hoom",
-    "anhunna": "an-hoon-naa",
-    "azza": "Az-za",
-    "jall": "Jal",
-}
+from src.phonetics import prepare_tts_narration
 
 
 def get_audio_duration(audio_path: Path) -> float:
@@ -256,32 +93,6 @@ def _fallback_word_timings(text: str, duration: float) -> list[dict]:
         {"word": w, "start": i * step, "end": (i + 1) * step}
         for i, w in enumerate(words)
     ]
-
-
-def _prepare_tts_narration(text: str) -> tuple[str, str]:
-    """Return (clean_display_text, tts_spoken_text) with 1-to-1 aligned words."""
-    display_text = text.strip()
-    for pattern, replacement in _ABBREVIATION_PATTERNS:
-        display_text = pattern.sub(replacement, display_text)
-    display_text = re.sub(r"\s+", " ", display_text).strip()
-
-    spoken_tokens = []
-    for token in display_text.split():
-        m = re.match(r"^([^\w']*)(.*?)([^\w']*)$", token)
-        if not m:
-            spoken_tokens.append(token)
-            continue
-        prefix, core, suffix = m.groups()
-        key = core.lower()
-        if key in _TTS_PHONETIC_MAP:
-            spoken_core = _TTS_PHONETIC_MAP[key]
-        elif key.endswith("'s") and key[:-2] in _TTS_PHONETIC_MAP:
-            spoken_core = f"{_TTS_PHONETIC_MAP[key[:-2]]}'s"
-        else:
-            spoken_core = core
-        spoken_tokens.append(f"{prefix}{spoken_core}{suffix}")
-
-    return display_text, " ".join(spoken_tokens)
 
 
 def _align_word_timings(display_text: str, raw_timings: list[dict], duration: float) -> list[dict]:
@@ -413,6 +224,7 @@ def generate_scene_voiceovers(
     scenes: list[dict],
     reference: str = "",
     category: str = "",
+    tts_phonetics: dict[str, str] | None = None,
 ) -> list[dict]:
     """Generate MP3 voiceover (Qari/Arabic recitation + English narration) and word timestamps."""
     results = []
@@ -423,7 +235,7 @@ def generate_scene_voiceovers(
     for idx, scene in enumerate(scenes, start=1):
         arabic_text = (scene.get("arabic_recitation") or "").strip()
         arabic_translit = (scene.get("arabic_transliteration") or "").strip()
-        display_narration, spoken_narration = _prepare_tts_narration(scene["narration"])
+        display_narration, spoken_narration = prepare_tts_narration(scene["narration"], tts_phonetics)
         final_audio = config.TEMP_DIR / f"scene_{idx}.mp3"
 
         if arabic_text:

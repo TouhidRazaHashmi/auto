@@ -44,6 +44,7 @@ def main() -> None:
         script_data["scenes"],
         reference=script_data.get("reference", ""),
         category=script_data.get("category", ""),
+        tts_phonetics=script_data.get("tts_phonetics"),
     )
 
     print("[3/5] Generating cinematic scene visuals...")
