@@ -69,11 +69,11 @@ Previously covered topics (DO NOT repeat these): {recent_str}
 
 Requirements:
 1. Authenticity: Only use authentic Quranic verses (with Surah name and Ayah number) or authentic Hadiths (with collection name like Sahih al-Bukhari, Sahih Muslim, Sunan al-Tirmidhi).
-2. Arabic Recitation & Captions (IMPORTANT):
+2. Arabic Verse Display & Captions (IMPORTANT):
    - Whenever the Reel quotes a Dua or a Quranic verse (and optionally key short Hadith phrases), you MUST include:
-     a) `arabic_recitation`: the exact, authentic Arabic text with full tashkeel/diacritics so it is recited in Arabic and shown as Arabic captions on screen.
-     b) `arabic_transliteration`: clear, easy-to-read Romanized pronunciation (e.g. "Rabbana la tuzigh qulubana...") so viewers who cannot read Arabic script can recite along!
-     c) `quran_ref`: if `arabic_recitation` is a Quranic verse (or up to 3 consecutive verses), provide the exact `"SurahNumber:AyahNumber"` or `"SurahNumber:StartAyah-EndAyah"` (e.g. `"3:8"` or `"94:5-6"`) and ensure `arabic_recitation` contains the COMPLETE ayah(s) so authentic Qari audio matches the text. For non-Quranic Arabic (such as a Dua from Hadith/Hisn al-Muslim) or English-only scenes, set `quran_ref` to `""`.
+     a) `arabic_recitation`: the exact, authentic Arabic text with full tashkeel/diacritics so it is displayed cleanly on screen (Arabic text is shown visually on screen, NOT spoken by AI TTS).
+     b) `arabic_transliteration`: clear, easy-to-read Romanized pronunciation (e.g. "Rabbana la tuzigh qulubana...") so viewers who cannot read Arabic script can read along!
+     c) `quran_ref`: if `arabic_recitation` is a Quranic verse (or up to 3 consecutive verses), provide `"SurahNumber:AyahNumber"` or `"SurahNumber:StartAyah-EndAyah"` (e.g. `"3:8"` or `"94:5-6"`); otherwise `""`.
    - In that scene's `narration`, provide the clear English meaning/explanation (do NOT repeat the transliteration in `narration` when `arabic_recitation` is provided).
    - For scenes that are purely storytelling or English commentary, set `arabic_recitation`, `arabic_transliteration`, and `quran_ref` to `""`.
    - In `narration`, NEVER use abbreviations (`SAW`, `PBUH`, `AS`, `RA`, `SWT`, `ﷺ`) or Arabic honorific transliterations (`Sallallahu...`, `Radiyallahu...`, `Alayhis salam`) — always use natural, respectful English phrases:
@@ -82,8 +82,9 @@ Requirements:
      - Single female companion (Khadijah, Aisha, Fatimah, etc.): `"may Allah be pleased with her"`
      - Two companions (e.g., Abdullah ibn Abbas, Abdullah ibn Umar, Hasan and Husayn): `"may Allah be pleased with both of them"`
      - Multiple companions: `"may Allah be pleased with them"`
+   - Also include a top-level `"tts_phonetics"` dictionary mapping any uncommon Arabic word, Surah title, scholar name, or Islamic term used in `narration` to a single smooth phonetic spelling (e.g., `"Mujaahid": "Mujaahid"`, `"Al-Khattab": "Al-Khattaab"`) so the English narrator pronounces it clearly.
 3. Structure & Pacing:
-   - Total spoken narration across all scenes (Arabic + English combined) should take about 40-52 seconds (keep English narration around 75-110 words).
+   - Total spoken English narration across all scenes should take about 38-50 seconds (keep English narration around 85-120 words across 5-6 scenes).
    - Start Scene 1 with a strong, respectful 1-sentence hook that stops scrolling.
    - Include 5 or 6 scenes total.
    - End with a heartfelt takeaway or short reminder/dua.
@@ -92,8 +93,6 @@ Requirements:
    - NEVER depict the face or figure of Allah, Prophet Muhammad (SAW), or any Prophet. Use symbolic, atmospheric, environmental, or silhouette-from-afar/light-based storytelling instead (e.g. glowing lantern, desert caravan at dusk, parting waves, open Quran under warm light).
 5. On-screen reference card:
    - Provide `reference` (e.g., "Surah Ash-Sharh 94:5-6" or "Sahih al-Bukhari 6412") and `verse_or_hadith_snippet` (short English quote, max 18 words) to display cleanly on screen during the key scene.
-
-   - Also include a top-level `"tts_phonetics"` dictionary mapping any uncommon Arabic word, Surah title, scholar name, or Islamic term used in `narration` (that is not everyday English) to a single hyphenated syllable-by-syllable phonetic spelling (e.g., `"Al-Mutaffifin": "Al-Moo-taf-fi-feen"`, `"Hudhayfah": "Hoo-thai-fa"`, `"Khushu": "Khoo-shoo"`) so the English TTS narrator pronounces every Arabic word clearly.
 
 Return ONLY valid JSON matching this exact schema:
 {{

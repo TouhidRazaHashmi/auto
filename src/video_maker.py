@@ -69,8 +69,8 @@ WrapStyle: 1
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Badge,DejaVu Sans,34,&H0051C4F5,&H0051C4F5,&H00000000,&H99000000,1,0,0,0,100,100,2,0,3,8,0,8,60,60,110,1
 Style: Card,DejaVu Sans,42,&H00FFFFFF,&H00FFFFFF,&H00000000,&HAA101824,1,0,0,0,100,100,0,0,3,16,0,8,90,90,260,1
-Style: Arabic,Amiri,62,&H0051C4F5,&H00FFFFFF,&H00000000,&H99000000,1,0,0,0,100,100,0,0,1,5,3,2,70,70,380,1
-Style: Translit,DejaVu Sans,42,&H00E8F4FF,&H00FFFFFF,&H00000000,&H99000000,1,1,0,0,100,100,0,0,1,4,2,2,80,80,250,1
+Style: Arabic,Amiri,58,&H0051C4F5,&H00FFFFFF,&H00000000,&H99000000,1,0,0,0,100,100,0,0,1,5,3,2,70,70,840,1
+Style: Translit,DejaVu Sans,38,&H00E8F4FF,&H00FFFFFF,&H00000000,&H99000000,1,1,0,0,100,100,0,0,1,4,2,2,80,80,660,1
 Style: Caption,DejaVu Sans,64,&H00FFFFFF,&H0051C4F5,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,5,3,2,80,80,310,1
 
 [Events]
