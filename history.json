@@ -1,5 +1,5 @@
 {
-  "last_category_index": 1,
+  "last_category_index": 2,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -249,6 +249,11 @@
     {
       "topic": "The Sweetness of Patience Hadith",
       "category": "hadith",
+      "date": "2026-12-18"
+    },
+    {
+      "topic": "The Whale of Prophet Yunus",
+      "category": "prophet_story",
       "date": "2026-12-18"
     }
   ]
