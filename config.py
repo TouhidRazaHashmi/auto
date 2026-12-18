@@ -34,7 +34,7 @@ PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()
 TTS_VOICE = os.getenv("TTS_VOICE", "en-US-AndrewMultilingualNeural").strip()
 TTS_ARABIC_VOICE = os.getenv("TTS_ARABIC_VOICE", "ar-SA-HamedNeural").strip()
 TTS_RATE = os.getenv("TTS_RATE", "+0%").strip()
-QARI_RECITER = os.getenv("QARI_RECITER", "Alafasy_128kbps").strip()
+QARI_RECITER = os.getenv("QARI_RECITER", "Hudhaify_128kbps").strip()
 
 # YouTube
 YOUTUBE_CLIENT_ID = os.getenv("YOUTUBE_CLIENT_ID", "").strip()

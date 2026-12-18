@@ -139,9 +139,18 @@ def _parse_quran_ref(ref_str: str) -> tuple[int, int, int] | None:
     return surah, start_ayah, end_ayah
 
 
+_ALQURAN_EDITION_MAP = {
+    "Hudhaify_128kbps": "ar.hudhaify",
+    "Muhammad_Ayyoub_128kbps": "ar.muhammadayyoub",
+    "Husary_128kbps": "ar.husary",
+    "Abdullah_Basfar_192kbps": "ar.abdullahbasfar",
+    "Saood_ash-Shuraym_128kbps": "ar.saoodshuraym",
+}
+
+
 def _download_ayah_mp3(surah: int, ayah: int, out_path: Path) -> bool:
     """Download a single Quran ayah MP3 from EveryAyah, falling back to AlQuran Cloud."""
-    reciter = config.QARI_RECITER or "Alafasy_128kbps"
+    reciter = config.QARI_RECITER or "Hudhaify_128kbps"
     everyayah_url = f"https://everyayah.com/data/{reciter}/{surah:03d}{ayah:03d}.mp3"
     try:
         resp = requests.get(everyayah_url, timeout=20)
@@ -151,9 +160,10 @@ def _download_ayah_mp3(surah: int, ayah: int, out_path: Path) -> bool:
     except Exception as exc:
         print(f"[voiceover] EveryAyah download failed ({surah}:{ayah}): {str(exc)[:100]}")
 
+    aq_edition = _ALQURAN_EDITION_MAP.get(reciter, "ar.hudhaify")
     try:
         meta = requests.get(
-            f"https://api.alquran.cloud/v1/ayah/{surah}:{ayah}/ar.alafasy",
+            f"https://api.alquran.cloud/v1/ayah/{surah}:{ayah}/{aq_edition}",
             timeout=20,
         )
         if meta.status_code == 200:
