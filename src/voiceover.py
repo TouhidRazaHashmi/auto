@@ -8,7 +8,7 @@ from gtts import gTTS
 import imageio_ffmpeg
 import requests
 import config
-from src.phonetics import prepare_tts_narration
+from src.phonetics import prepare_tts_variants
 
 
 def get_audio_duration(audio_path: Path) -> float:
@@ -67,12 +67,18 @@ def _synthesize_gtts(text: str, out_path: Path, lang: str = "en") -> None:
 
 
 def _synthesize_with_fallback(
-    text: str, out_path: Path, voices: list[str], rate: str, lang: str
+    text: str,
+    out_path: Path,
+    voices: list[str],
+    rate: str,
+    lang: str,
+    fallback_text: str | None = None,
 ) -> list[dict]:
     for voice in voices:
+        voice_text = text if (fallback_text is None or "Multilingual" in voice) else fallback_text
         for attempt in range(2):
             try:
-                timings = asyncio.run(_synthesize_edge(text, out_path, voice, rate))
+                timings = asyncio.run(_synthesize_edge(voice_text, out_path, voice, rate))
                 if out_path.exists() and out_path.stat().st_size > 1000:
                     return timings
             except Exception as exc:
@@ -80,7 +86,7 @@ def _synthesize_with_fallback(
                 time.sleep(1.5)
 
     print(f"[voiceover] Falling back to gTTS (lang={lang})...")
-    _synthesize_gtts(text, out_path, lang=lang)
+    _synthesize_gtts(fallback_text or text, out_path, lang=lang)
     return []
 
 
@@ -229,13 +235,21 @@ def generate_scene_voiceovers(
     """Generate MP3 voiceover (Qari/Arabic recitation + English narration) and word timestamps."""
     results = []
     pause_sec = 0.35
-    en_voices = [config.TTS_VOICE, "en-US-GuyNeural", "en-GB-RyanNeural"]
+    en_voices = list(dict.fromkeys([
+        config.TTS_VOICE,
+        "en-US-BrianMultilingualNeural",
+        "en-AU-WilliamMultilingualNeural",
+        "en-US-GuyNeural",
+        "en-GB-RyanNeural",
+    ]))
     ar_voices = [config.TTS_ARABIC_VOICE, "ar-EG-ShakirNeural"]
 
     for idx, scene in enumerate(scenes, start=1):
         arabic_text = (scene.get("arabic_recitation") or "").strip()
         arabic_translit = (scene.get("arabic_transliteration") or "").strip()
-        display_narration, spoken_narration = prepare_tts_narration(scene["narration"], tts_phonetics)
+        display_narration, multilingual_narration, fallback_narration = prepare_tts_variants(
+            scene["narration"], tts_phonetics
+        )
         final_audio = config.TEMP_DIR / f"scene_{idx}.mp3"
 
         if arabic_text:
@@ -253,7 +267,14 @@ def generate_scene_voiceovers(
             else:
                 ar_timings = _synthesize_with_fallback(arabic_text, ar_path, ar_voices, "-5%", "ar")
 
-            raw_en_timings = _synthesize_with_fallback(spoken_narration, en_path, en_voices, config.TTS_RATE, "en")
+            raw_en_timings = _synthesize_with_fallback(
+                multilingual_narration,
+                en_path,
+                en_voices,
+                config.TTS_RATE,
+                "en",
+                fallback_text=fallback_narration,
+            )
 
             ar_dur = get_audio_duration(ar_path)
             en_dur = get_audio_duration(en_path)
@@ -279,7 +300,14 @@ def generate_scene_voiceovers(
                 "word_timings": shifted_en,
             })
         else:
-            raw_timings = _synthesize_with_fallback(spoken_narration, final_audio, en_voices, config.TTS_RATE, "en")
+            raw_timings = _synthesize_with_fallback(
+                multilingual_narration,
+                final_audio,
+                en_voices,
+                config.TTS_RATE,
+                "en",
+                fallback_text=fallback_narration,
+            )
             duration = get_audio_duration(final_audio)
             word_timings = _align_word_timings(display_narration, raw_timings, duration)
 

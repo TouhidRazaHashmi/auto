@@ -20,53 +20,144 @@ _ENGLISH_STOPWORDS = {
     "sin", "tin", "nun", "din", "man", "men", "son", "sun", "war", "way",
 }
 
+# Native Arabic-script honorifics used for *MultilingualNeural voices so they
+# pronounce Arabic pharyngeals/emphatics and vowel lengths authentically.
+_ARABIC_HONORIFIC_PATTERNS = [
+    (
+        re.compile(
+            r"\b(?:sall?all?a+hu|sallah)\s+(?:wa\s+)?(?:ta['’`]?a+la+|tala)\s+ala[yi]?hi\s+(?:wa\s*sall?am|wasall?am)\b",
+            re.I,
+        ),
+        "صَلَّى اللَّهُ تَعَالَى عَلَيْهِ وَسَلَّمَ",
+    ),
+    (
+        re.compile(r"\b(?:sall?all?a+hu|sallah)\s+ala[yi]?hi\s+(?:wa\s*sall?am|wasall?am)\b", re.I),
+        "صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+    ),
+    (
+        re.compile(
+            r"\b(?:rad[hi]?iyall?a+hu|razi\s*all?a+hu)[-\s]+(?:ta['’`]?a+la+|tala)(?:\s+hu)?\s+anhuma\b",
+            re.I,
+        ),
+        "رَضِيَ اللَّهُ تَعَالَى عَنْهُمَا",
+    ),
+    (
+        re.compile(
+            r"\b(?:rad[hi]?iyall?a+hu|razi\s*all?a+hu)[-\s]+(?:ta['’`]?a+la+|tala)(?:\s+hu)?\s+anhunna\b",
+            re.I,
+        ),
+        "رَضِيَ اللَّهُ تَعَالَى عَنْهُنَّ",
+    ),
+    (
+        re.compile(
+            r"\b(?:rad[hi]?iyall?a+hu|razi\s*all?a+hu)[-\s]+(?:ta['’`]?a+la+|tala)(?:\s+hu)?\s+anhum\b",
+            re.I,
+        ),
+        "رَضِيَ اللَّهُ تَعَالَى عَنْهُمْ",
+    ),
+    (
+        re.compile(
+            r"\b(?:rad[hi]?iyall?a+hu|razi\s*all?a+hu)[-\s]+(?:ta['’`]?a+la+|tala)(?:\s+hu)?\s+anha\b",
+            re.I,
+        ),
+        "رَضِيَ اللَّهُ تَعَالَى عَنْهَا",
+    ),
+    (
+        re.compile(
+            r"\b(?:rad[hi]?iyall?a+hu|razi\s*all?a+hu)[-\s]+(?:ta['’`]?a+la+|tala)(?:\s+hu)?\s+(?:anhu|an)\b",
+            re.I,
+        ),
+        "رَضِيَ اللَّهُ تَعَالَى عَنْهُ",
+    ),
+    (
+        re.compile(r"\b(?:rad[hi]?iyall?a+hu|razi\s*all?a+hu)\s+anhuma\b", re.I),
+        "رَضِيَ اللَّهُ عَنْهُمَا",
+    ),
+    (
+        re.compile(r"\b(?:rad[hi]?iyall?a+hu|razi\s*all?a+hu)\s+anhunna\b", re.I),
+        "رَضِيَ اللَّهُ عَنْهُنَّ",
+    ),
+    (
+        re.compile(r"\b(?:rad[hi]?iyall?a+hu|razi\s*all?a+hu)\s+anhum\b", re.I),
+        "رَضِيَ اللَّهُ عَنْهُمْ",
+    ),
+    (
+        re.compile(r"\b(?:rad[hi]?iyall?a+hu|razi\s*all?a+hu)\s+anha\b", re.I),
+        "رَضِيَ اللَّهُ عَنْهَا",
+    ),
+    (
+        re.compile(r"\b(?:rad[hi]?iyall?a+hu|razi\s*all?a+hu)\s+anhu\b", re.I),
+        "رَضِيَ اللَّهُ عَنْهُ",
+    ),
+    (
+        re.compile(r"\bala[yi]?him(?:us)?\s+(?:as-)?sall?aa?m\b", re.I),
+        "عَلَيْهِمُ السَّلَامُ",
+    ),
+    (
+        re.compile(r"\bala[yi]?ha(?:s)?\s+(?:as-)?sall?aa?m\b", re.I),
+        "عَلَيْهَا السَّلَامُ",
+    ),
+    (
+        re.compile(r"\bala[yi]?hi(?:s)?\s+(?:as-)?sall?aa?m\b", re.I),
+        "عَلَيْهِ السَّلَامُ",
+    ),
+    (
+        re.compile(r"\bsubhanahu\s+wa\s+ta['’`]?a+la+\b", re.I),
+        "سُبْحَانَهُ وَتَعَالَى",
+    ),
+    (
+        re.compile(r"\bazza\s+wa\s+jall\b", re.I),
+        "عَزَّ وَجَلَّ",
+    ),
+]
+
 # 1-word-to-1-word phonetic spellings applied ONLY to TTS audio input so
 # on-screen captions keep standard spelling and word timings stay aligned.
 _TTS_PHONETIC_MAP = {
-    # Honorifics & blessings
-    "subhanahu": "Soob-haa-na-hoo",
-    "taala": "Ta-aa-laa",
-    "tala": "Ta-aa-laa",
-    "sallallahu": "Sal-lal-laa-hoo",
-    "salallahu": "Sal-lal-laa-hoo",
-    "sallallaahu": "Sal-lal-laa-hoo",
-    "sallah": "Sal-laa",
-    "alayhi": "a-lai-hee",
-    "alaihi": "a-lai-hee",
-    "alayhis": "a-lai-his",
-    "alaihis": "a-lai-his",
-    "alayha": "a-lai-haa",
-    "alaiha": "a-lai-haa",
-    "alayhim": "a-lai-him",
-    "alaihim": "a-lai-him",
-    "wasallam": "wa-sal-lam",
-    "wasalam": "wa-sal-lam",
-    "sallam": "sal-lam",
-    "salam": "sa-laam",
-    "salaam": "sa-laam",
-    "as-salam": "as-sa-laam",
-    "assalam": "as-sa-laam",
-    "assalamu": "as-sa-laa-moo",
-    "alaykum": "a-lai-koom",
-    "waalaykum": "wa-a-lai-koom",
-    "rahmatullahi": "rah-ma-tool-laa-hee",
-    "barakatuh": "ba-ra-kaa-tooh",
-    "radiyallahu": "Ra-dee-yal-laa-hoo",
-    "radhiyallahu": "Ra-dee-yal-laa-hoo",
-    "raziallahu": "Ra-zee-yal-laa-hoo",
-    "razi": "Ra-zee",
-    "allahu": "Al-laa-hoo",
-    "allahu-tala": "Al-laa-hoo-Ta-aa-laa",
-    "allahu-taala": "Al-laa-hoo-Ta-aa-laa",
-    "anhu": "an-hoo",
-    "anha": "an-haa",
-    "anhuma": "an-hoo-maa",
-    "anhum": "an-hoom",
-    "anhunna": "an-hoon-naa",
-    "azza": "Az-za",
-    "jall": "Jal",
-    "jalla": "Jal-la",
-    "jalaluhu": "ja-laa-loo-hoo",
+    # Honorifics & blessings (smooth fallback for non-multilingual TTS)
+    "subhanahu": "Subhaanahoo",
+    "taala": "ta-aalaa",
+    "tala": "ta-aalaa",
+    "sallallahu": "Sallallaahoo",
+    "salallahu": "Sallallaahoo",
+    "sallallaahu": "Sallallaahoo",
+    "sallah": "Sallaa",
+    "alayhi": "alaihee",
+    "alaihi": "alaihee",
+    "alayhis": "alaihis",
+    "alaihis": "alaihis",
+    "alayha": "alaihaa",
+    "alaiha": "alaihaa",
+    "alayhim": "alaihim",
+    "alaihim": "alaihim",
+    "wasallam": "wasallam",
+    "wasalam": "wasallam",
+    "sallam": "sallam",
+    "salam": "salaam",
+    "salaam": "salaam",
+    "as-salam": "assalaam",
+    "assalam": "assalaam",
+    "assalamu": "assalaamoo",
+    "alaykum": "alaikoom",
+    "waalaykum": "wa-alaikoom",
+    "rahmatullahi": "rahmatoollaahee",
+    "barakatuh": "barakaatooh",
+    "radiyallahu": "Radiyallaahoo",
+    "radhiyallahu": "Radiyallaahoo",
+    "raziallahu": "Raziyallaahoo",
+    "razi": "Razee",
+    "allahu": "Allaahoo",
+    "allahu-tala": "Allaahoo-ta-aalaa",
+    "allahu-taala": "Allaahoo-ta-aalaa",
+    "anhu": "anhoo",
+    "anha": "anhaa",
+    "anhuma": "anhoomaa",
+    "anhum": "anhoom",
+    "anhunna": "anhoonnaa",
+    "azza": "Azza",
+    "jall": "Jall",
+    "jalla": "Jalla",
+    "jalaluhu": "jalaaloohoo",
     "subhanallah": "Soob-haan-Al-laah",
     "alhamdulillah": "Al-ham-doo-lil-laah",
     "bismillah": "Bis-mil-laah",
@@ -583,28 +674,48 @@ def _lookup_phonetic(core: str, dynamic_map: dict[str, str]) -> str | None:
     return None
 
 
-def prepare_tts_narration(
+def prepare_tts_variants(
     text: str,
     extra_phonetics: dict[str, str] | None = None,
-) -> tuple[str, str]:
-    """Return (clean_display_text, tts_spoken_text) with 1-to-1 aligned words."""
+) -> tuple[str, str, str]:
+    """Return (clean_display_text, multilingual_tts_text, fallback_tts_text)."""
     display_text = text.strip()
     for pattern, replacement in _ABBREVIATION_PATTERNS:
         display_text = pattern.sub(replacement, display_text)
     display_text = re.sub(r"\s+", " ", display_text).strip()
 
     dynamic_map = _build_dynamic_map(extra_phonetics)
-    spoken_tokens = []
-    for token in display_text.split():
-        m = re.match(r"^([^\w'’‘`]*)(.*?)([^\w'’‘`]*)$", token)
-        if not m:
-            spoken_tokens.append(token)
-            continue
-        prefix, core, suffix = m.groups()
-        if not core:
-            spoken_tokens.append(token)
-            continue
-        mapped = _lookup_phonetic(core, dynamic_map)
-        spoken_tokens.append(f"{prefix}{mapped if mapped else core}{suffix}")
 
-    return display_text, " ".join(spoken_tokens)
+    def _phoneticize(src: str) -> str:
+        tokens = []
+        for token in src.split():
+            m = re.match(r"^([^\w'’‘`]*)(.*?)([^\w'’‘`]*)$", token)
+            if not m:
+                tokens.append(token)
+                continue
+            prefix, core, suffix = m.groups()
+            if not core:
+                tokens.append(token)
+                continue
+            mapped = _lookup_phonetic(core, dynamic_map)
+            tokens.append(f"{prefix}{mapped if mapped else core}{suffix}")
+        return " ".join(tokens)
+
+    # For MultilingualNeural voices, swap honorific phrases into native diacriticized Arabic
+    # first so Arabic words/vowels are spoken authentically, then phoneticize remaining terms.
+    ar_honorifics_text = display_text
+    for pattern, ar_phrase in _ARABIC_HONORIFIC_PATTERNS:
+        ar_honorifics_text = pattern.sub(ar_phrase, ar_honorifics_text)
+
+    multilingual_text = _phoneticize(ar_honorifics_text)
+    fallback_text = _phoneticize(display_text)
+    return display_text, multilingual_text, fallback_text
+
+
+def prepare_tts_narration(
+    text: str,
+    extra_phonetics: dict[str, str] | None = None,
+) -> tuple[str, str]:
+    """Backward-compatible wrapper returning (clean_display_text, fallback_tts_text)."""
+    display_text, _, fallback_text = prepare_tts_variants(text, extra_phonetics)
+    return display_text, fallback_text
