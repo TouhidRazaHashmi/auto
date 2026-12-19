@@ -1,5 +1,5 @@
 {
-  "last_category_index": 5,
+  "last_category_index": 0,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -269,6 +269,11 @@
     {
       "topic": "The Reality of Hardship and Ease",
       "category": "islamic_qa",
+      "date": "2026-12-19"
+    },
+    {
+      "topic": "Dua for Easing Hardships",
+      "category": "dua",
       "date": "2026-12-19"
     }
   ]
