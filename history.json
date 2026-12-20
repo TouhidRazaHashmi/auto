@@ -1,5 +1,5 @@
 {
-  "last_category_index": 2,
+  "last_category_index": 3,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -284,6 +284,11 @@
     {
       "topic": "The Fiery Furnace of Prophet Ibrahim",
       "category": "prophet_story",
+      "date": "2026-12-20"
+    },
+    {
+      "topic": "The Unshakable Faith of Bilal",
+      "category": "sahaba_story",
       "date": "2026-12-20"
     }
   ]
