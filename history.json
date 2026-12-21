@@ -1,5 +1,5 @@
 {
-  "last_category_index": 0,
+  "last_category_index": 1,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -304,6 +304,11 @@
     {
       "topic": "Dua for Steadfastness in Faith",
       "category": "dua",
+      "date": "2026-12-21"
+    },
+    {
+      "topic": "The Wealth of Contentment Hadith",
+      "category": "hadith",
       "date": "2026-12-21"
     }
   ]
