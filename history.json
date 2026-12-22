@@ -1,5 +1,5 @@
 {
-  "last_category_index": 2,
+  "last_category_index": 3,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -314,6 +314,11 @@
     {
       "topic": "Prophet Musa at the Red Sea",
       "category": "prophet_story",
+      "date": "2026-12-22"
+    },
+    {
+      "topic": "The Generosity of Musab ibn Umayr",
+      "category": "sahaba_story",
       "date": "2026-12-22"
     }
   ]
