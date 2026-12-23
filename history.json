@@ -1,5 +1,5 @@
 {
-  "last_category_index": 5,
+  "last_category_index": 0,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -329,6 +329,11 @@
     {
       "topic": "Forgiveness for Repeated Sin",
       "category": "islamic_qa",
+      "date": "2026-12-23"
+    },
+    {
+      "topic": "Dua for Relief from Anxiety",
+      "category": "dua",
       "date": "2026-12-23"
     }
   ]
