@@ -1,5 +1,5 @@
 {
-  "last_category_index": 4,
+  "last_category_index": 5,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -325,6 +325,11 @@
       "topic": "Tafsir Surah Al-Baqarah Verse 286",
       "category": "quran_tafsir",
       "date": "2026-12-22"
+    },
+    {
+      "topic": "Forgiveness for Repeated Sin",
+      "category": "islamic_qa",
+      "date": "2026-12-23"
     }
   ]
 }
