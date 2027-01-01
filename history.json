@@ -1,5 +1,5 @@
 {
-  "last_category_index": 5,
+  "last_category_index": 0,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -449,6 +449,11 @@
     {
       "topic": "The Power of Seeking Forgiveness",
       "category": "islamic_qa",
+      "date": "2027-01-01"
+    },
+    {
+      "topic": "Dua for Guidance from Errors",
+      "category": "dua",
       "date": "2027-01-01"
     }
   ]
