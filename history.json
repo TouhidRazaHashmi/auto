@@ -1,5 +1,5 @@
 {
-  "last_category_index": 1,
+  "last_category_index": 2,
   "used_topics": [
     {
       "topic": "Dua for Ease and Relief",
@@ -460,6 +460,11 @@
       "topic": "The Shade of Charity Hadith",
       "category": "hadith",
       "date": "2027-01-01"
+    },
+    {
+      "topic": "Prophet Yunus in the Whale",
+      "category": "prophet_story",
+      "date": "2027-01-02"
     }
   ]
 }
